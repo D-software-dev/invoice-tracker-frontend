@@ -3,13 +3,17 @@ import emptyList from "../../assets/illustration_empty.svg";
 import "./index.css";
 import formatDate from "../../utils/date_formatter";
 import arrowRightIcon from "../../assets/arrow_right.svg";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { invoices } from "../../mocks/invoiceMock";
 
 const Invoices = () => {
+  const [filteredInvoices, setFilteredInvoices] = useState(invoices);
   // const [isOpen, setIsOpen] = useState(false);
   const dialogRef = useRef(null);
 
+  const handleFilteredList = (filteredList) => {
+    setFilteredInvoices(filteredList);
+  };
   return (
     <>
       <div className="invoices-wrapper">
@@ -23,7 +27,7 @@ const Invoices = () => {
             </p>
           </div>
           <div className="flush-right">
-            <FilterDropDown />
+            <FilterDropDown onFilter={handleFilteredList} />
             <button className="new-invoice-btn">
               <span>+</span> New Invoice
             </button>
@@ -32,7 +36,7 @@ const Invoices = () => {
         {invoices.length > 0 ? (
           <main className="invoices-list">
             <ul>
-              {invoices.map((invoice) => (
+              {filteredInvoices.map((invoice) => (
                 <li key={invoice.id} className="invoice-item">
                   <div className="invoice-info">
                     <div className="start-content">

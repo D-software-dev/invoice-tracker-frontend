@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import "./FilterDropDown.css";
 import arrowDownIcon from "../../../assets/arrow_down.svg";
 import arrowUpIcon from "../../../assets/arrow_up.svg";
@@ -10,7 +10,7 @@ const optionsData = [
   { id: "3", label: "Paid" },
 ];
 
-export default function FilterDropDown() {
+export default function FilterDropDown({ onFilter }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);
   const [focusedIdx, setFocusedIdx] = useState(-1);
@@ -90,20 +90,29 @@ export default function FilterDropDown() {
     }
   }, [focusedIdx]);
 
-  const buttonLabel = "Filter by status";
+  const sendData = useCallback(
+    (filteredInvoices) => {
+      onFilter(filteredInvoices.length > 0 ? filteredInvoices : invoices);
+    },
+    [onFilter],
+  );
 
-  const filteredOptions = optionsData.filter((option) => {
-    return selectedIds.includes(option.id);
-  });
+  useEffect(() => {
+    const filteredOptions = optionsData.filter((option) => {
+      return selectedIds.includes(option.id);
+    });
 
-  const filteredInvoices = invoices.filter((invoice) => {
-    return filteredOptions.some(
-      (option) => option.label === invoice.invoiceStatus,
+    const filteredOptionsList = filteredOptions.map((option) => option.label);
+
+    const filteredInvoices = invoices.filter((invoice) =>
+      filteredOptionsList.includes(invoice.invoiceStatus),
     );
-  });
+    sendData(filteredInvoices);
+    console.log(selectedIds, filteredOptions, filteredOptionsList);
+    console.log(filteredInvoices);
+  }, [selectedIds, onFilter, sendData]);
 
-  console.log(filteredOptions);
-  console.log(filteredInvoices);
+  const buttonLabel = "Filter by status";
 
   return (
     <div className="dropdown-container" ref={containerRef}>
