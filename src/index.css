@@ -1,0 +1,59 @@
+:root {
+  --primary-bg-500: hsl(252, 94%, 67%);
+  --primary-bg-300: hsla(252, 100%, 73%, 1);
+  --logo-color: hsla(0, 0%, 100%, 1);
+  --delete-color: hsla(0, 80%, 63%, 1);
+  --nav-bg: hsla(231, 20%, 27%, 1);
+  --container-bg: hsla(240, 27%, 98%, 1);
+  --invoice-bg: hsla(0, 0%, 100%, 1);
+  --mode-icon-color: hsla(231, 36%, 63%, 1);
+  --nav-line-color: var(--mode-icon-color);
+  --text-h-fw: 700;
+  --text-h-color: hsla(231, 28%, 7%, 1);
+  --text-h2-fs: 2.25rem;
+  --text-p-fs: 1rem;
+  --text-p-a-color: hsla(231, 20%, 61%, 1);
+  --text-p-b-color: hsla(231, 36%, 63%, 1);
+  --text-h-lh: 1;
+  --status-paid-bg: hsla(160, 67%, 52%, 0.1);
+  --status-paid-color: hsla(160, 67%, 52%, 1);
+  --status-pending-bg: hsla(34, 100%, 50%, 0.1);
+  --status-pending-color: hsla(34, 100%, 50%, 1);
+  --status-draft-bg: hsla(231, 20%, 27%, 0.1);
+  --status-draft-color: hsla(231, 20%, 27%, 1);
+  /* dropdown menu */
+  --dd-menu-bg: hsla(0, 0%, 100%, 1);
+  --dd-menu-border: hsla(231, 20%, 36%, 1);
+
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --container-bg: hsla(231, 30%, 11%, 1);
+    --nav-bg: hsla(233, 31%, 17%, 1);
+    --invoice-bg: var(--nav-bg);
+    --text-h-color: hsla(0, 0%, 100%, 1);
+    --text-p-a-color: hsla(231, 75%, 93%, 1);
+    --text-p-b-color: hsla(231, 36%, 63%, 1);
+    --nav-line-color: hsla(231, 20%, 36%, 1);
+    /* dropdown menu */
+    --dd-menu-bg: hsla(233, 30%, 21%, 1);
+    --dd-menu-border: hsla(233, 30%, 21%, 1);
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}

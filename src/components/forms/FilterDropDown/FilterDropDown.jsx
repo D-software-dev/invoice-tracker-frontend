@@ -1,0 +1,171 @@
+import { useState, useRef, useEffect } from "react";
+import "./FilterDropDown.css";
+import arrowDownIcon from "../../../assets/arrow_down.svg";
+import arrowUpIcon from "../../../assets/arrow_up.svg";
+import { invoices } from "../../../mocks/invoiceMock";
+
+const optionsData = [
+  { id: "1", label: "Draft" },
+  { id: "2", label: "Pending" },
+  { id: "3", label: "Paid" },
+];
+
+export default function FilterDropDown() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [focusedIdx, setFocusedIdx] = useState(-1);
+
+  const containerRef = useRef(null);
+  const buttonRef = useRef(null);
+  const listboxRef = useRef(null);
+
+  // Toggle selection state of an option
+  const toggleOption = (id) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  // Close dropdown if user clicks completely outside the component
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target)
+      ) {
+        setIsOpen(false);
+        setFocusedIdx(-1);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Handle keyboard events matching ARIA spec guidelines
+  const handleKeyDown = (e) => {
+    if (!isOpen) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        setIsOpen(true);
+        setFocusedIdx(0);
+      }
+      return;
+    }
+
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
+        setFocusedIdx((prev) => (prev + 1) % optionsData.length);
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        setFocusedIdx(
+          (prev) => (prev - 1 + optionsData.length) % optionsData.length,
+        );
+        break;
+      case "Enter":
+      case " ":
+        e.preventDefault();
+        if (focusedIdx >= 0 && focusedIdx < optionsData.length) {
+          toggleOption(optionsData[focusedIdx].id);
+        }
+        break;
+      case "Escape":
+      case "Tab":
+        setIsOpen(false);
+        setFocusedIdx(-1);
+        buttonRef.current?.focus();
+        if (e.key === "Escape") e.preventDefault();
+        break;
+      default:
+        break;
+    }
+  };
+
+  // Keep focused option scrolled into visible viewport area
+  useEffect(() => {
+    if (focusedIdx >= 0 && listboxRef.current) {
+      const activeEl = listboxRef.current.children[focusedIdx];
+      activeEl?.scrollIntoView({ block: "nearest" });
+    }
+  }, [focusedIdx]);
+
+  const buttonLabel = "Filter by status";
+
+  const filteredOptions = optionsData.filter((option) => {
+    return selectedIds.includes(option.id);
+  });
+
+  const filteredInvoices = invoices.filter((invoice) => {
+    return filteredOptions.some(
+      (option) => option.label === invoice.invoiceStatus,
+    );
+  });
+
+  console.log(filteredOptions);
+  console.log(filteredInvoices);
+
+  return (
+    <div className="dropdown-container" ref={containerRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        id="dropdown-btn"
+        className="dropdown-button"
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-labelledby="dropdown-btn"
+        onClick={() => setIsOpen(!isOpen)}
+        onKeyDown={handleKeyDown}
+      >
+        <span className="dropdown-button-label">{buttonLabel}</span>
+        <span aria-hidden="true">
+          <img
+            src={isOpen ? arrowUpIcon : arrowDownIcon}
+            alt={isOpen ? "Arrow up" : "Arrow down"}
+          />
+        </span>
+      </button>
+
+      {isOpen && (
+        <ul
+          ref={listboxRef}
+          role="listbox"
+          className="dropdown-menu"
+          aria-multiselectable="true"
+          aria-labelledby="dropdown-label"
+          tabIndex={-1}
+        >
+          {optionsData.map((option, idx) => {
+            const isChecked = selectedIds.includes(option.id);
+
+            return (
+              <li
+                key={option.id}
+                role="option"
+                aria-selected={isChecked}
+                className={`dropdown-option ${focusedIdx === idx ? "focused" : ""}`}
+                onClick={() => {
+                  toggleOption(option.id);
+                  setFocusedIdx(idx);
+                }}
+                onMouseEnter={() => setFocusedIdx(idx)}
+              >
+                {/* Visual Checkbox Indicator */}
+                <input
+                  type="checkbox"
+                  checked={isChecked}
+                  onChange={() => {}} // Controlled via li click handler
+                  tabIndex={-1} // Avoid broken internal native keyboard loops
+                  aria-hidden="true"
+                  id={`checkbox-${option.id}`}
+                />
+                <label htmlFor={`checkbox-${option.id}`}>{option.label}</label>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}

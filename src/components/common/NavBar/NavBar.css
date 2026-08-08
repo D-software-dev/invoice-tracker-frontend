@@ -1,0 +1,79 @@
+.navBar {
+  background-color: var(--nav-bg);
+  width: clamp(50px, 20%, 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.logo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--primary-bg-500);
+  overflow: hidden;
+  border-bottom-right-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary-bg-300);
+  border-top-left-radius: 15px;
+  /* z-index: -1; */
+  top: 50%;
+}
+
+.logo svg {
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+}
+
+.flush-down {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+.profile-wrapper {
+  border-top: 1px solid var(--nav-line-color);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+  overflow: hidden;
+}
+
+.profile-wrapper img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+
+  object-fit: cover;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  /* outline: 2px solid red; */
+  cursor: pointer;
+  aspect-ratio: 1;
+}

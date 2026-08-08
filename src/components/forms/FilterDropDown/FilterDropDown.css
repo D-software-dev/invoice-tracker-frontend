@@ -1,0 +1,94 @@
+.dropdown-container {
+  position: relative;
+}
+
+.dropdown-container button {
+  display: flex;
+  gap: 1em;
+}
+
+.dropdown-button {
+  width: 100%;
+  /* padding: 10px; */
+  background: transparent;
+  border: none;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dropdown-button-label {
+  font-weight: var(--text-h-fw);
+  font-size: 1rem;
+}
+
+.dropdown-menu {
+  position: absolute;
+  left: 50%;
+  top: 1.5em;
+  transform: translateX(-50%);
+  width: 150%;
+  margin: 4px 0 0 0;
+  padding: 6px;
+  border-radius: 0.5rem;
+  list-style-type: none;
+  border: 1px solid var(--dd-menu-border);
+  background-color: var(--dd-menu-bg);
+  z-index: 10;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.dropdown-menu li {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-h-color);
+  background-color: transparent;
+}
+
+.dropdown-menu li:hover input[type="checkbox"] {
+  border: 1px solid var(--primary-bg-500);
+}
+
+.dropdown-menu li.focused {
+  border: 1px solid var(--primary-bg-500);
+}
+
+input[type="checkbox"] {
+  margin-right: 10px;
+  pointer-events: none;
+  /* accent-color: var(--nav-bg); */
+  appearance: none;
+  min-width: 16px;
+  height: 16px;
+  background-color: var(--nav-bg);
+  border-radius: 0.25rem;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--primary-bg-500);
+  border-color: var(--primary-bg-500);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "✔";
+  display: block;
+  color: hsl(0, 0%, 100%);
+  font-size: 12px;
+  text-align: center;
+  /* line-height: 16px; */
+}
+
+.dropdown-menu li label {
+  margin-top: 3px;
+  font-size: 0.9rem;
+  font-weight: var(--text-h-fw);
+  cursor: pointer;
+  pointer-events: none;
+}

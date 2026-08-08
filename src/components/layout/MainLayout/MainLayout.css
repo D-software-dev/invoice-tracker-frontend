@@ -1,0 +1,6 @@
+.main-layout {
+  min-height: 100vh;
+  background-color: var(--container-bg);
+  font-family: "League Spartan", sans-serif;
+  display: flex;
+}
