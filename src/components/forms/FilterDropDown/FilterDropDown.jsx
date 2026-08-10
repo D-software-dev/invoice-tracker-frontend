@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./FilterDropDown.css";
 import arrowDownIcon from "../../../assets/arrow_down.svg";
 import arrowUpIcon from "../../../assets/arrow_up.svg";
@@ -90,13 +90,6 @@ export default function FilterDropDown({ onFilter }) {
     }
   }, [focusedIdx]);
 
-  const sendData = useCallback(
-    (filteredInvoices) => {
-      onFilter(filteredInvoices.length > 0 ? filteredInvoices : invoices);
-    },
-    [onFilter],
-  );
-
   useEffect(() => {
     const filteredOptions = optionsData.filter((option) => {
       return selectedIds.includes(option.id);
@@ -107,10 +100,11 @@ export default function FilterDropDown({ onFilter }) {
     const filteredInvoices = invoices.filter((invoice) =>
       filteredOptionsList.includes(invoice.invoiceStatus),
     );
-    sendData(filteredInvoices);
+
+    onFilter(filteredInvoices.length > 0 ? filteredInvoices : invoices);
     console.log(selectedIds, filteredOptions, filteredOptionsList);
     console.log(filteredInvoices);
-  }, [selectedIds, onFilter, sendData]);
+  }, [selectedIds, onFilter]);
 
   const buttonLabel = "Filter by status";
 

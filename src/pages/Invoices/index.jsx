@@ -3,7 +3,7 @@ import emptyList from "../../assets/illustration_empty.svg";
 import "./index.css";
 import formatDate from "../../utils/date_formatter";
 import arrowRightIcon from "../../assets/arrow_right.svg";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { invoices } from "../../mocks/invoiceMock";
 
 const Invoices = () => {
@@ -11,9 +11,10 @@ const Invoices = () => {
   // const [isOpen, setIsOpen] = useState(false);
   const dialogRef = useRef(null);
 
-  const handleFilteredList = (filteredList) => {
+  const handleFilteredList = useCallback((filteredList) => {
     setFilteredInvoices(filteredList);
-  };
+  }, []);
+
   return (
     <>
       <div className="invoices-wrapper">
