@@ -3,4 +3,127 @@
   background-color: var(--container-bg);
   font-family: "League Spartan", sans-serif;
   display: flex;
+  /* css vaiables */
+  --primary-bg-500: hsl(252, 94%, 67%);
+  --primary-bg-300: hsla(252, 100%, 73%, 1);
+  --logo-color: hsla(0, 0%, 100%, 1);
+  --delete-color: hsla(0, 80%, 63%, 1);
+  --nav-bg: hsla(231, 20%, 27%, 1);
+  /* --container-bg: hsla(240, 27%, 98%, 1); */
+  --container-bg: hsla(240, 17%, 90%, 1);
+  --invoice-bg: hsla(0, 0%, 100%, 1);
+  --mode-icon-color: hsla(231, 36%, 63%, 1);
+  --nav-line-color: var(--mode-icon-color);
+  --text-h-fw: 700;
+  --text-h-color: hsla(231, 28%, 7%, 1);
+  --text-h2-fs: 2.25rem;
+  --text-p-fs: 1rem;
+  --text-p-a-color: hsla(231, 20%, 61%, 1);
+  --text-p-b-color: hsla(231, 36%, 63%, 1);
+
+  --invoice-info-color-500: var(--text-h-color);
+  --invoice-info-color-300: hsl(231, 23%, 61%);
+  --text-h-lh: 1;
+  --status-paid-bg: hsla(160, 67%, 52%, 0.1);
+  --status-paid-color: hsla(160, 67%, 52%, 1);
+  --status-pending-bg: hsla(34, 100%, 50%, 0.25);
+  --status-pending-color: hsla(34, 100%, 50%, 1);
+  --status-draft-bg: hsla(231, 20%, 77%, 0.5);
+  --status-draft-color: hsla(231, 20%, 27%, 1);
+  /* dropdown menu */
+  --dd-menu-bg: hsla(0, 0%, 100%, 1);
+  --dd-menu-border: hsla(231, 20%, 36%, 1);
+  --checkbox-bg: var(--discard-btn-bg);
+  --checkmark-color: var(--discard-btn-bg);
+  /* Form fields */
+  --form-accent-color: hsla(252, 94%, 67%, 1);
+  --input-border: hsl(230, 20%, 75%);
+  --input-label-color: hsla(231, 4%, 16%, 1);
+  --discard-btn-bg: hsla(231, 67%, 99%, 1);
+  --discard-btn-color: var(--invoice-info-color-300);
+  --save-draft-color: var(--invoice-info-color-300);
+  --save-draft-bg: var(--status-draft-color);
+  --delete-btn-color: rgb(224, 226, 240);
+  --add-item-color: var(--discard-btn-color);
+  --add-item-bg: var(--discard-btn-bg);
+
+  --dialog-form-bg: rgb(236, 237, 252);
+
+  --dialog-backdrop-bg: rgba(0, 0, 0, 0.5);
+
+  --invoice-main-bg: var(--dialog-form-bg);
+
+  --invoice-detail-a-color: var(--text-h-color);
+  --invoice-detail-b-color: hsla(231, 20%, 41%, 1);
+  /* Error  */
+  --error-badge-bg: hsl(0, 93%, 94%);
+  --error-badge-color: hsl(0, 70%, 35%);
+
+  --items-total-bg: hsla(231, 20%, 10%, 1);
 }
+
+@container style(--theme: dark) {
+  .main-layout {
+    --container-bg: hsla(231, 30%, 11%, 1);
+    --nav-bg: hsla(233, 31%, 17%, 1);
+    --invoice-bg: var(--nav-bg);
+    --text-h-color: hsla(0, 0%, 100%, 1);
+    --text-p-a-color: hsla(231, 75%, 93%, 1);
+    --text-p-b-color: hsla(231, 36%, 63%, 1);
+    --nav-line-color: hsla(231, 20%, 36%, 1);
+
+    --status-draft-bg: hsla(231, 20%, 27%, 0.5);
+    --status-draft-color: rgb(224, 226, 240);
+
+    --status-pending-bg: hsla(34, 100%, 50%, 0.1);
+
+    --invoice-info-color-500: var(--text-p-a-color);
+    --invoice-info-color-300: var(--text-p-a-color);
+    /* dropdown menu */
+    --dd-menu-bg: hsla(233, 30%, 21%, 1);
+    --dd-menu-border: hsla(233, 30%, 21%, 1);
+    --checkbox-bg: var(--nav-bg);
+    --checkmark-color: var(--text-h-color);
+    --dialog-form-bg: hsla(233, 30%, 11%, 1);
+    --input-bg: hsla(233, 31%, 17%, 1);
+    --scroll-thumb-bg: hsla(231, 20%, 16%, 1);
+    --scroll-thumb-hover-bg: hsla(231, 20%, 26%, 1);
+    --input-border: hsla(231, 20%, 36%, 1);
+    --input-label-color: hsl(240, 7%, 69%);
+
+    --dialog-backdrop-bg: rgba(0, 0, 0, 0.5);
+    --discard-btn-bg: hsla(233, 31%, 30%, 0.6);
+    --discard-btn-color: hsl(0, 0%, 74%);
+    --save-draft-color: hsl(231, 4%, 73%);
+    --save-draft-bg: hsla(233, 31%, 30%, 1);
+    --delete-btn-color: rgb(224, 226, 240);
+    --add-item-color: var(--logo-color);
+    --add-item-bg: hsla(233, 31%, 17%, 1);
+
+    --invoice-main-bg: hsla(233, 30%, 21%, 0.5);
+    /* --invoice-detail-a-color: hsla(231, 75%, 93%, 0.75); */
+    --invoice-detail-a-color: hsl(0, 0%, 93%);
+
+    --invoice-detail-b-color: hsla(231, 36%, 63%, 0.75);
+
+    /* Pages */
+    --loading-invoice-bg: hsla(233, 31%, 51%, 0.5);
+    --invoice-items-info-bg: hsla(233, 30%, 21%, 1);
+    --items-total-bg: hsl(240, 20%, 1%);
+  }
+}
+
+/* .main-layout[data-theme="light"] {
+  --theme: light;
+  color-scheme: only light;
+}
+
+.main-layout[data-theme="dark"] {
+  --theme: dark;
+  color-scheme: only dark;
+}
+
+.main-layout[data-theme="system"] {
+  --theme: light;
+  color-scheme: only light;
+} */

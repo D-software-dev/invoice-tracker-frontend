@@ -2,12 +2,14 @@ import { useState, useRef, useEffect } from "react";
 import "./FilterDropDown.css";
 import arrowDownIcon from "../../../assets/arrow_down.svg";
 import arrowUpIcon from "../../../assets/arrow_up.svg";
-import { invoices } from "../../../mocks/invoiceMock";
+// import { useLiveQuery } from "dexie-react-hooks";
+// import db from "../../../db";
+// import { invoices } from "../../../mocks/invoiceMock";
 
 const optionsData = [
-  { id: "1", label: "Draft" },
-  { id: "2", label: "Pending" },
-  { id: "3", label: "Paid" },
+  { id: "1", label: "draft" },
+  { id: "2", label: "pending" },
+  { id: "3", label: "paid" },
 ];
 
 export default function FilterDropDown({ onFilter }) {
@@ -25,6 +27,57 @@ export default function FilterDropDown({ onFilter }) {
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
+
+  // const invoices = useLiveQuery(() => {
+  //   return db.invoices.toArray();
+  // }, []);
+  // const filteredOptions = optionsData.filter((option) => {
+  //   return selectedIds.includes(option.id);
+  // });
+
+  // const filteredOptionsList = filteredOptions.map((option) => option.label);
+  // const invoices = useLiveQuery(
+  //   () => {
+  //     if (filteredOptions.length === 0) {
+  //       return db.invoices.toArray();
+  //     }
+  //     return db.invoices
+  //       .filter((invoice) => filteredOptions.includes(invoice.invoiceStatus))
+  //       .toArray();
+  //   },
+
+  //   [filteredOptions],
+  //   {
+  //     onError: (error) => {
+  //       console.error("Error fetching invoices:", error);
+  //     },
+  //   },
+  // );
+
+  useEffect(() => {
+    // if (!invoices) return;
+    const filteredOptions = optionsData.filter((option) => {
+      return selectedIds.includes(option.id);
+    });
+
+    const filteredOptionsList = filteredOptions.map((option) => option.label);
+
+    // onFilter(filteredInvoices.length > 0 ? filteredInvoices : invoices);
+    onFilter(filteredOptionsList);
+    console.log(selectedIds, filteredOptions, filteredOptionsList);
+    // console.log(filteredInvoices);
+  }, [selectedIds, onFilter]);
+
+  // const filteredInvoices = useLiveQuery(async () => {
+  //   db.invoices
+  //     .filter(
+  //       (invoice) => filteredOptionsList.includes(invoice.invoiceStatus),
+  //       [invoices],
+  //     )
+  //     .toArray();
+  // });
+
+  // console.log(invoices);
 
   // Close dropdown if user clicks completely outside the component
   useEffect(() => {
@@ -90,23 +143,20 @@ export default function FilterDropDown({ onFilter }) {
     }
   }, [focusedIdx]);
 
-  useEffect(() => {
-    const filteredOptions = optionsData.filter((option) => {
-      return selectedIds.includes(option.id);
-    });
+  // useEffect(() => {
+  //   if (!invoices) return;
+  //   const filteredOptions = optionsData.filter((option) => {
+  //     return selectedIds.includes(option.id);
+  //   });
 
-    const filteredOptionsList = filteredOptions.map((option) => option.label);
+  //   const filteredOptionsList = filteredOptions.map((option) => option.label);
 
-    const filteredInvoices = invoices.filter((invoice) =>
-      filteredOptionsList.includes(invoice.invoiceStatus),
-    );
-
-    onFilter(filteredInvoices.length > 0 ? filteredInvoices : invoices);
-    console.log(selectedIds, filteredOptions, filteredOptionsList);
-    console.log(filteredInvoices);
-  }, [selectedIds, onFilter]);
-
-  const buttonLabel = "Filter by status";
+  //   // onFilter(filteredInvoices.length > 0 ? filteredInvoices : invoices);
+  //   onFilter(filteredOptionsList);
+  //   console.log(selectedIds, filteredOptions, filteredOptionsList);
+  //   // console.log(filteredInvoices);
+  // }, [selectedIds, onFilter, invoices]);
+  // const buttonLabel = "Filter by status";
 
   return (
     <div className="dropdown-container" ref={containerRef}>
@@ -121,7 +171,9 @@ export default function FilterDropDown({ onFilter }) {
         onClick={() => setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
       >
-        <span className="dropdown-button-label">{buttonLabel}</span>
+        <span className="dropdown-button-label">
+          Filter <span className="mobile-hidden">by status</span>
+        </span>
         <span aria-hidden="true">
           <img
             src={isOpen ? arrowUpIcon : arrowDownIcon}
@@ -163,7 +215,9 @@ export default function FilterDropDown({ onFilter }) {
                   aria-hidden="true"
                   id={`checkbox-${option.id}`}
                 />
-                <label htmlFor={`checkbox-${option.id}`}>{option.label}</label>
+                <label
+                  htmlFor={`checkbox-${option.id}`}
+                >{`${option.label.charAt(0).toUpperCase()}${option.label.slice(1)}`}</label>
               </li>
             );
           })}

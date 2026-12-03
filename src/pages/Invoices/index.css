@@ -1,9 +1,15 @@
+.actual-content {
+  position: relative;
+  width: 100%;
+  margin-inline-start: 70px;
+}
+
 .title-wrapper {
   color: var(--text-h-color);
 }
 
 .title {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: var(--text-h-fw);
 }
 
@@ -23,10 +29,16 @@
   padding-block: 40px;
 }
 
+.actual-content:has(dialog[open]) .invoices-wrapper {
+  pointer-events: none;
+  user-select: none;
+}
+
 .invoices-wrapper header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5em;
 }
 
 .invoices-wrapper header .title {
@@ -49,9 +61,10 @@
   border-radius: 40px;
   cursor: pointer;
   font-weight: 700;
+  text-wrap: nowrap;
 }
 
-.flush-right .new-invoice-btn span {
+.flush-right .new-invoice-btn span.circle {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -112,25 +125,39 @@
 }
 
 .invoices-list ul {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  /* flex-direction: column;
   gap: 20px;
   padding-inline: 0;
-  margin-block: 0;
+  margin-block: 0; */
 }
 
 .invoices-list li {
+  list-style: none;
+}
+
+.invoices-list .invoice-link {
+  display: inline-block;
+  width: 100%;
   padding: 1em;
   border-radius: 8px;
   background-color: var(--invoice-bg);
-  list-style: none;
+  text-decoration: none;
+}
+
+.invoice-link.loading {
+  pointer-events: none;
+  user-select: none;
+  animation: pulse 1.5s infinite;
 }
 
 .invoice-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--text-p-a-color);
+  color: var(--invoice-info-color-300);
   font-size: 0.925rem;
 }
 
@@ -143,6 +170,7 @@
 
 .start-content h3 {
   width: 6rem;
+  color: var(--invoice-info-color-500);
 }
 
 .start-content .invoice-date {
@@ -155,10 +183,12 @@
 }
 
 .invoice-total {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1.07rem;
+  color: var(--invoice-info-color-500);
 }
 
-.badge {
+/* .badge {
   width: 6.5rem;
   height: 2.5rem;
   margin-right: 1em;
@@ -200,8 +230,129 @@
 }
 
 .badge .circle {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  /* transform: translateY(-2px); */
+  transform: translateY(-2px);
+} */
+
+/* For Invoice Modal */
+
+/* Tab media query and (min-width: 768px) */
+@media screen and (max-width: 1023px) {
+  .actual-content {
+    margin-inline-start: 0;
+  }
+
+  .invoices-wrapper {
+    padding-block: calc(40px + 70px);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .invoices-list ul {
+    /* display: grid; */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+    /* flex-direction: column;
+  gap: 20px;
+  padding-inline: 0;
+  margin-block: 0; */
+  }
+
+  .invoices-wrapper header .title {
+    font-size: 1.25rem;
+  }
+
+  .invoices-wrapper .flush-right {
+    gap: 1em;
+  }
+
+  .flush-right .new-invoice-btn {
+    font-size: 0.8rem;
+  }
+
+  .invoices-list .invoice-link {
+    padding: 1.5em;
+  }
+
+  .invoice-info {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: 1fr auto auto;
+    row-gap: 0.5em;
+    justify-content: space-between;
+  }
+
+  .start-content,
+  .end-content {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+  }
+
+  .start-content {
+    column-gap: inherit;
+  }
+
+  .start-content h3 {
+    width: auto;
+  }
+
+  .start-content .invoice-date {
+    width: auto;
+    grid-row: 2 / 3;
+  }
+
+  .invoice-total {
+    grid-row: 3/4;
+  }
+
+  .receiver-name {
+    grid-column: 2/-1;
+    grid-row: 1/2;
+    text-align: right;
+  }
+
+  .arrow-right {
+    display: none;
+  }
+
+  .badge {
+    margin-inline: 0 !important;
+    justify-self: end;
+    grid-column: 2 / 3;
+    grid-row: 2/4;
+  }
+
+  /* .start-content h3 {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+  }
+
+  .start-content .invoice-date {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+
+  .invoice-total {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+    justify-self: start;
+  }
+
+  .receiver-name {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    justify-self: end;
+  }
+
+  .badge {
+    grid-column: 2 / 3;
+    grid-row: 2 / 4;
+    justify-self: end;
+    align-self: center;
+  } */
 }

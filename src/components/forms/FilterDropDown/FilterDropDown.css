@@ -16,6 +16,7 @@
   display: flex;
   justify-content: space-between;
   cursor: pointer;
+  color: var(--text-h-color);
   font-family: inherit;
 }
 
@@ -29,9 +30,10 @@
   left: 50%;
   top: 1.5em;
   transform: translateX(-50%);
-  width: 150%;
+  /* width: 150%; */
+  box-sizing: content-box;
   margin: 4px 0 0 0;
-  padding: 6px;
+  padding-block: 6px;
   border-radius: 0.5rem;
   list-style-type: none;
   border: 1px solid var(--dd-menu-border);
@@ -43,11 +45,15 @@
 
 .dropdown-menu li {
   padding: 10px;
+  min-width: fit-content;
   display: flex;
   align-items: center;
   cursor: pointer;
   color: var(--text-h-color);
   background-color: transparent;
+  padding-inline-start: 0.5em;
+  padding-inline-end: 5rem;
+  box-sizing: content-box;
 }
 
 .dropdown-menu li:hover input[type="checkbox"] {
@@ -63,9 +69,13 @@ input[type="checkbox"] {
   pointer-events: none;
   /* accent-color: var(--nav-bg); */
   appearance: none;
-  min-width: 16px;
+  max-width: 16px;
   height: 16px;
-  background-color: var(--nav-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* background-color: var(--nav-bg); */
+  background-color: var(--checkbox-bg);
   border-radius: 0.25rem;
   outline: none;
   cursor: pointer;
@@ -79,7 +89,8 @@ input[type="checkbox"]:checked {
 input[type="checkbox"]:checked::after {
   content: "✔";
   display: block;
-  color: hsl(0, 0%, 100%);
+  /* color: var(--text-h-color); */
+  color: var(--checkmark-color);
   font-size: 12px;
   text-align: center;
   /* line-height: 16px; */
@@ -91,4 +102,16 @@ input[type="checkbox"]:checked::after {
   font-weight: var(--text-h-fw);
   cursor: pointer;
   pointer-events: none;
+}
+
+@media screen and (max-width: 768px) {
+  .dropdown-container button {
+    gap: 0.5em;
+  }
+  .dropdown-button-label {
+    font-size: 0.8rem;
+  }
+  span.mobile-hidden {
+    display: none;
+  }
 }

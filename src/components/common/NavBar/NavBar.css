@@ -77,3 +77,33 @@
   cursor: pointer;
   aspect-ratio: 1;
 }
+
+/* Tab media query and (min-width: 768px) */
+@media screen and (max-width: 1023px) {
+  .navBar {
+    height: clamp(50px, 20%, 70px);
+    width: 100%;
+    flex-direction: row;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border-top-right-radius: 0;
+    padding-right: 2em;
+  }
+  .logo {
+    width: clamp(50px, 20%, 70px);
+  }
+  .flush-down {
+    flex-direction: row;
+    width: auto;
+    height: 100%;
+  }
+  .profile-wrapper {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding-block: 0;
+    padding-inline-start: 1em;
+    border-top: none;
+    border-left: 1px solid var(--nav-line-color);
+  }
+}
