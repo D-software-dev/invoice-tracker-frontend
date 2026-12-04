@@ -51,7 +51,8 @@
 
   --dialog-backdrop-bg: rgba(0, 0, 0, 0.5);
 
-  --invoice-main-bg: var(--dialog-form-bg);
+  /* --invoice-main-bg: var(--dialog-form-bg); */
+  --invoice-main-bg: hsl(0, 0, 100%);
 
   --invoice-detail-a-color: var(--text-h-color);
   --invoice-detail-b-color: hsla(231, 20%, 41%, 1);
