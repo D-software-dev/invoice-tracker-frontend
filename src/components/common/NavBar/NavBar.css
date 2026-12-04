@@ -90,7 +90,9 @@
     padding-right: 2em;
   }
   .logo {
-    width: clamp(50px, 20%, 70px);
+    /* width: clamp(50px, 20%, 70px); */
+    height: 100%;
+    aspect-ratio: 1;
   }
   .flush-down {
     flex-direction: row;
