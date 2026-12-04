@@ -92,6 +92,7 @@
   .logo {
     /* width: clamp(50px, 20%, 70px); */
     height: 100%;
+    width: auto;
     aspect-ratio: 1;
   }
   .flush-down {
