@@ -143,16 +143,29 @@ const NewInvoiceModal = ({ existingInvoice = null, isOpen, onClose }) => {
     const isFormDirty = Object.keys(currentFormValues).some((key) => {
       if (key === "items") {
         // Check if any item has been modified
+        if (!existingInvoice) {
+          return currentFormValues.items.some((item, index) => {
+            const initialItem = initialFormState.items[index] || {};
+            return (
+              item.name !== initialItem.name ||
+              item.quantity !== initialItem.quantity ||
+              item.price !== initialItem.price
+            );
+          });
+        }
         return currentFormValues.items.some((item, index) => {
-          const initialItem = initialFormState.items[index] || {};
+          const existingItem = existingInvoice.items[index] || {};
           return (
-            item.name !== initialItem.name ||
-            item.quantity !== initialItem.quantity ||
-            item.price !== initialItem.price
+            item.name !== existingItem.name ||
+            item.quantity !== existingItem.quantity ||
+            item.price !== existingItem.price
           );
         });
       }
-      return currentFormValues[key] !== initialFormState[key];
+      if (!existingInvoice) {
+        return currentFormValues[key] !== initialFormState[key];
+      }
+      return currentFormValues[key] !== existingInvoice[key];
     });
 
     if (isFormDirty) {
