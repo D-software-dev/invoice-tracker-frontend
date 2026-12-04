@@ -69,6 +69,8 @@ dialog.modal-wrapper > form > p {
   dialog.modal-wrapper[open] {
     top: 70px;
     left: 0;
+    height: calc(100vh - 70px);
+    height: calc(100dvh - 70px);
   }
 
   dialog.modal-wrapper > form {
