@@ -28,10 +28,14 @@ const InvoiceDetail = () => {
   // 2. Consume data safely pre-fetched by the router loader
   // (Will be null on the '/todos/new' route)
   const { id } = useLoaderData();
+  console.log(id);
 
   const existingInvoice = useLiveQuery(async () => {
     try {
-      const invoice = await db.invoices.where("id").equals(id).first();
+      const invoice = await db.invoices
+        .where("invoiceId")
+        .equals(`#${id}`)
+        .first();
       if (!invoice) {
         throw new Response(`Invoice with ID "${id}" was not found.`, {
           status: 404,

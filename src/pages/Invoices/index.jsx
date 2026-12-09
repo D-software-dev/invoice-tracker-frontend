@@ -112,7 +112,10 @@ const Invoices = () => {
             <ul>
               {filteredInvoices.map((invoice) => (
                 <li key={invoice.id} className="invoice-item">
-                  <Link to={`/invoices/${invoice.id}`} className="invoice-link">
+                  <Link
+                    to={`/invoices/${invoice.invoiceId.slice(1)}`}
+                    className="invoice-link"
+                  >
                     <div className="invoice-info">
                       <div className="start-content">
                         <h3 className="invoice-number">
