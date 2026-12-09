@@ -8,13 +8,14 @@ import ErrorPage from "./pages/InvoiceError";
 import invoiceDetailLoader from "./utils/invoiceDetailLoader";
 import { useState } from "react";
 import ThemeContext from "./utils/contexts/themes";
+import Home from "./pages/Home";
 // import NewInvoiceModal from "./components/forms/NewInvoiceModal/NewInvoiceModal";
 
 // Define your router and its data loaders
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <h1>Home page</h1>, // Usually a wrapper with a header/footer and an <Outlet />
+    element: <Home />, // Usually a wrapper with a header/footer and an <Outlet />
     ErrorBoundary: ErrorPage,
   },
   {

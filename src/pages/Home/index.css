@@ -1,0 +1,43 @@
+.home.main-layout {
+  display: grid;
+  place-items: center;
+}
+
+.home.main-layout .container {
+  text-align: center;
+}
+
+.home.main-layout h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-h-color);
+}
+
+.home.main-layout a {
+  display: inline-block;
+  padding: 1em 2em;
+  margin-block: 1em;
+  cursor: pointer;
+  background-color: transparent;
+  border-radius: 10px;
+  border: 1px solid var(--primary-bg-500);
+  text-decoration: none;
+  color: var(--text-h-color);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.05s linear;
+}
+
+.home.main-layout a:focus-visible,
+.home.main-layout a:active {
+  outline: none;
+  background-color: var(--primary-bg-500);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .home.main-layout a:hover {
+    background-color: var(--primary-bg-500);
+    color: #fff;
+  }
+}
