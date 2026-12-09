@@ -25,7 +25,23 @@ const PaymentOptions = [
   { value: 30, label: "Net 30 Days" },
 ];
 
-const existingInvoiceIds = new Set();
+const existingInvoiceIds = new Set([
+  "#RT3080",
+  "#XM9141",
+  "#RG0314",
+  "#RT2080",
+  "#AA1449",
+  "#TY9141",
+  "#FV2353",
+  "#KP4821",
+  "#BL7609",
+  "#MN5194",
+  "#QW8432",
+  "#ZX6710",
+  "#CD3958",
+  "#HG1276",
+  "#VP9503",
+]);
 
 const initialFormState = {
   invoiceId: "",
