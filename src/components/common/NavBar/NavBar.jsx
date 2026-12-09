@@ -1,8 +1,11 @@
+import { useContext } from "react";
 import profileImage from "../../../assets/profile.png";
 
 import "./NavBar.css";
+import ThemeContext from "../../../utils/contexts/themes";
 
-const NavBar = ({ theme, cycleTheme }) => {
+const NavBar = () => {
+  const { theme, cycleTheme } = useContext(ThemeContext);
   return (
     <div className="navBar">
       <div className="logo">

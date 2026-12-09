@@ -1,5 +1,7 @@
 // ErrorPage.jsx
 import { useRouteError, Link, isRouteErrorResponse } from "react-router-dom";
+import ThemeContext from "../../utils/contexts/themes";
+import { useContext } from "react";
 
 export default function ErrorPage() {
   // const error = useRouteError();
@@ -26,6 +28,7 @@ export default function ErrorPage() {
   //     <Link to="/">Back to Home Screen</Link>
   //   </div>
   // );
+  const { theme } = useContext(ThemeContext);
   const error = useRouteError();
   console.error("Global Error Captured:", error);
 
@@ -71,28 +74,30 @@ export default function ErrorPage() {
 
   // UI styling layout temEplate
   return (
-    <div style={styles.container}>
-      {statusText && <div style={styles.badge}>{statusText}</div>}
-      <h1 style={styles.title}>
-        {title} - {error.status}
-      </h1>
-      <p style={styles.message}>{message}</p>
+    <div className="main-layout" data-theme={theme}>
+      <div style={styles.container}>
+        {statusText && <div style={styles.badge}>{statusText}</div>}
+        <h1 style={styles.title}>
+          {title} - {error.status}
+        </h1>
+        <p style={styles.message}>{message}</p>
 
-      {/* If it's a code stack trace, display technical logs to assist developer debugging */}
-      {/* {error && !isRouteErrorResponse(error) && (
+        {/* If it's a code stack trace, display technical logs to assist developer debugging */}
+        {/* {error && !isRouteErrorResponse(error) && (
         <pre style={styles.stack}>{error.stack || error.toString()}</pre>
       )} */}
 
-      <div style={styles.actions}>
-        <Link to="/invoices" style={styles.primaryBtn}>
-          Back to Invoices page
-        </Link>
-        <button
-          onClick={() => window.location.reload()}
-          style={styles.secondaryBtn}
-        >
-          Reload Application
-        </button>
+        <div style={styles.actions}>
+          <Link to="/invoices" style={styles.primaryBtn}>
+            Back to Invoices page
+          </Link>
+          <button
+            onClick={() => window.location.reload()}
+            style={styles.secondaryBtn}
+          >
+            Reload Application
+          </button>
+        </div>
       </div>
     </div>
   );

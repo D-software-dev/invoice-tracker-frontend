@@ -6,6 +6,8 @@ import MainLayout from "./components/layout/MainLayout/MainLayout";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ErrorPage from "./pages/InvoiceError";
 import invoiceDetailLoader from "./utils/invoiceDetailLoader";
+import { useState } from "react";
+import ThemeContext from "./utils/contexts/themes";
 // import NewInvoiceModal from "./components/forms/NewInvoiceModal/NewInvoiceModal";
 
 // Define your router and its data loaders
@@ -45,6 +47,8 @@ const router = createBrowserRouter([
   },
 ]);
 
+const THEMES = ["light", "dark"];
+
 function App() {
   // return (
   //   <BrowserRouter>
@@ -57,7 +61,28 @@ function App() {
   //     </Routes>
   //   </BrowserRouter>
   // );
-  return <RouterProvider router={router} />;
+  const [theme, setTheme] = useState(() => {
+    return (
+      localStorage.getItem("theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)") ? "dark" : "light")
+    );
+  });
+
+  // console.log(
+  //   localStorage.getItem("theme"),
+  //   window.matchMedia("(prefers-color-scheme: dark)") ? "dark" : "light",
+  // );
+
+  const cycleTheme = () => {
+    const nextIndex = (THEMES.indexOf(theme) + 1) % THEMES.length;
+    setTheme(THEMES[nextIndex]);
+    localStorage.setItem("theme", THEMES[nextIndex]);
+  };
+  return (
+    <ThemeContext.Provider value={{ theme, cycleTheme }}>
+      <RouterProvider router={router} />
+    </ThemeContext.Provider>
+  );
 }
 
 export default App;
