@@ -111,7 +111,10 @@ const InvoiceDetail = () => {
   return (
     <div className="invoice-detail-wrapper">
       <div className="main-content">
-        <Link to="/invoices" style={{ textDecoration: "none" }}>
+        <Link
+          to="/invoices"
+          style={{ textDecoration: "none", width: "fit-content" }}
+        >
           <img src={arrow_left_icon} />{" "}
           <span style={{ marginLeft: "8px" }}>Go back</span>
         </Link>
