@@ -442,3 +442,15 @@ h4.item-total,
     gap: 0.5em;
   }
 }
+
+@media (prefers-reduced-motion: reduced) {
+  dialog form {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog form {
+    animation: fadeInSlide 0.3s ease-in-out forwards;
+  }
+}

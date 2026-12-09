@@ -356,3 +356,15 @@
     align-self: center;
   } */
 }
+
+@media (prefers-reduced-motion: reduced) {
+  ul li.invoice-item {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ul li.invoice-item {
+    animation: fadeInSlideUp 0.3s ease-in-out forwards;
+  }
+}
