@@ -18,10 +18,11 @@ const Invoices = () => {
   const filteredInvoices = useLiveQuery(
     () => {
       if (filteredOptions.length === 0) {
-        return db.invoices.toArray();
+        return db.invoices.reverse().toArray();
       }
       return db.invoices
         .filter((invoice) => filteredOptions.includes(invoice.invoiceStatus))
+        .reverse()
         .toArray();
     },
 
