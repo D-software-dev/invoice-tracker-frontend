@@ -229,19 +229,19 @@ const NewInvoiceModal = ({ existingInvoice = null, isOpen, onClose }) => {
         // Update the existing invoice in IndexedDB
         await db.invoices.update(existingInvoice.id, formattedData);
         reset(initialFormState); // Reset the form after successful submission
-        alert("Invoice updated successfully!");
+        // alert("Invoice updated successfully!");
         console.log("Invoice updated in IndexedDB:", formattedData);
         // return;
       } else {
         await db.invoices.add(formattedData);
         reset(initialFormState); // Reset the form after successful submission
-        alert("Invoice submitted successfully!");
+        // alert("Invoice submitted successfully!");
         console.log("Invoice added to IndexedDB:", formattedData);
       }
     } catch (error) {
       console.error("Error adding invoice to IndexedDB:", error);
     }
-    console.log("Invoice Submitted Successfully:", data);
+    // console.log("Invoice Submitted Successfully:", data);
     onClose(); // Close the modal after submission
   };
 
@@ -280,20 +280,20 @@ const NewInvoiceModal = ({ existingInvoice = null, isOpen, onClose }) => {
         // Update the existing invoice in IndexedDB
         await db.invoices.update(existingInvoice.id, formattedData);
         reset(initialFormState); // Reset the form after successful submission
-        alert("Invoice updated as draft successfully!");
+        // alert("Invoice updated as draft successfully!");
         console.log("Invoice updated in IndexedDB:", formattedData);
         // return;
       } else {
         await db.invoices.add(formattedData);
         reset(initialFormState); // Reset the form after successful submission
-        alert("Invoice saved as draft successfully!");
+        // alert("Invoice saved as draft successfully!");
         console.log("Invoice added to IndexedDB:", formattedData);
       }
     } catch (error) {
       console.error("Error adding invoice to IndexedDB:", error);
     }
 
-    console.log("Invoice Saved as Draft:", data);
+    // console.log("Invoice Saved as Draft:", data);
     onClose(); // Close the modal after saving as draft
   };
 
