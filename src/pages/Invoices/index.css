@@ -77,10 +77,6 @@
   margin-right: 5px;
 }
 
-.flush-right .new-invoice-btn:hover {
-  background-color: var(--primary-bg-300);
-}
-
 .invoices-wrapper main {
   height: 100%;
   width: 100%;
@@ -145,6 +141,11 @@
   border-radius: 8px;
   background-color: var(--invoice-bg);
   text-decoration: none;
+}
+
+.invoices-list .invoice-link:focus-visible,
+.invoices-list .invoice-link:active {
+  outline: 2px solid var(--primary-bg-500);
 }
 
 .invoice-link.loading {
@@ -237,6 +238,16 @@
 } */
 
 /* For Invoice Modal */
+
+@media (hover: hover) {
+  .flush-right .new-invoice-btn:hover {
+    background-color: var(--primary-bg-300);
+  }
+
+  .invoices-list .invoice-link:hover {
+    outline: 1px solid var(--primary-bg-500);
+  }
+}
 
 /* Tab media query and (min-width: 768px) */
 @media screen and (max-width: 1023px) {
