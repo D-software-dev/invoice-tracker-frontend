@@ -9,7 +9,7 @@ const NavBar = () => {
   const { theme, cycleTheme } = useContext(ThemeContext);
   return (
     <div className="navBar">
-      <Link style={{ display: "inlineBlock", height: "100%" }} to={"/"}>
+      <Link className="nav-link" to={"/"}>
         <div className="logo">
           <svg
             width="40"

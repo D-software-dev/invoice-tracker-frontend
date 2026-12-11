@@ -16,6 +16,12 @@
   z-index: 100;
 }
 
+.nav-link {
+  display: inline-block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
 .logo {
   position: relative;
   width: 100%;
@@ -88,6 +94,13 @@
     border-top-right-radius: 0;
     padding-right: 2em;
   }
+
+  .nav-link {
+    width: auto;
+    height: 100%;
+    /* aspect-ratio: unset; */
+  }
+
   .logo {
     /* width: clamp(50px, 20%, 70px); */
     height: 100%;
