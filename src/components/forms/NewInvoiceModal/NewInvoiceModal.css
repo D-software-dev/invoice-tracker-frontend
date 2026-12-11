@@ -27,6 +27,7 @@ dialog form {
   border-bottom-right-radius: 1em;
   padding-block-start: 3em;
   display: grid;
+  font-size: 1rem;
 }
 
 dialog form header {

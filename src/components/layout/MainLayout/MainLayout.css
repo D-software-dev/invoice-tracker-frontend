@@ -39,13 +39,13 @@
   --form-accent-color: hsla(252, 94%, 67%, 1);
   --input-border: hsl(230, 20%, 75%);
   --input-label-color: hsla(231, 4%, 16%, 1);
-  --discard-btn-bg: hsla(231, 67%, 99%, 1);
+  --discard-btn-bg: hsl(240, 14%, 93%);
   --discard-btn-color: var(--invoice-info-color-300);
   --save-draft-color: var(--invoice-info-color-300);
   --save-draft-bg: var(--status-draft-color);
   --delete-btn-color: rgb(224, 226, 240);
   --add-item-color: var(--discard-btn-color);
-  --add-item-bg: var(--discard-btn-bg);
+  --add-item-bg: hsla(231, 67%, 99%, 1);
 
   --dialog-form-bg: rgb(236, 237, 252);
 
