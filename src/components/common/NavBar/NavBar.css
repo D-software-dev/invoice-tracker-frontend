@@ -84,8 +84,7 @@
     height: clamp(50px, 20%, 70px);
     width: 100%;
     flex-direction: row;
-    border-bottom-left-radius: 15px;
-    border-bottom-right-radius: 15px;
+    border-radius: 0;
     border-top-right-radius: 0;
     padding-right: 2em;
   }
