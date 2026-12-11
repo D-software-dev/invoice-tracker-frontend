@@ -266,10 +266,14 @@ const NewInvoiceModal = ({ existingInvoice = null, isOpen, onClose }) => {
     // const finalInvoiceData = { ...data, grandTotal };
     const data = getValues(); // Get the current form values
     console.log("Draft handler data:", data);
-    if (data.clientEmail === "") {
+    if (data.clientEmail === "" || data.clientName === "") {
       setError("clientEmail", {
         type: "manual",
         message: "- You must at least provide a Client Email to save a draft.",
+      });
+      setError("clientName", {
+        type: "manual",
+        message: "- You must at least provide a Client Name to save a draft",
       });
       return; // Prevent saving as draft if client email is empty
     }
@@ -632,6 +636,10 @@ const NewInvoiceModal = ({ existingInvoice = null, isOpen, onClose }) => {
                     errors.items?.some((item) => !!item?.quantity) ||
                     errors.items?.some((item) => !!item?.price)) && (
                     <p>All fields must be added.</p>
+                  )}
+
+                  {(errors.clientEmail || errors.clientName) && (
+                    <p>Client name and email must be provided.</p>
                   )}
 
                   {errors.items?.some((item) => item?.quantity < 1) && (
