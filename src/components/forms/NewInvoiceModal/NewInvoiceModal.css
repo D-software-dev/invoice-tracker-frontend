@@ -98,6 +98,12 @@ textarea {
   width: 100%;
 }
 
+input:focus,
+textarea:focus-visible {
+  outline: 2px solid var(--primary-bg-500);
+  border: none;
+}
+
 input#item-price {
   padding-inline: 0.5em;
 }
@@ -228,17 +234,18 @@ h4.item-total,
 .trash-btn {
   background: transparent;
   border: none;
-  outline: none;
+  /* outline: none; */
   cursor: pointer;
+}
+
+.trash-btn:focus-visible {
+  border-radius: 5px;
+  outline: 2px solid var(--primary-bg-500);
 }
 
 .trash-btn svg {
   width: 15px;
   height: 15px;
-}
-
-.trash-btn:hover svg path {
-  fill: var(--delete-color);
 }
 
 .add-item-btn {
@@ -440,6 +447,12 @@ h4.item-total,
 
   .push-end {
     gap: 0.5em;
+  }
+}
+
+@media (hover: hover) {
+  .trash-btn:hover svg path {
+    fill: var(--delete-color);
   }
 }
 
