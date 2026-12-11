@@ -36,6 +36,7 @@ const Invoices = () => {
   );
   console.log(filteredOptions);
   console.log(filteredInvoices);
+
   // const [isOpen, setIsOpen] = useState(false);
 
   // const handleFilteredList = useCallback((filteredList) => {
@@ -129,7 +130,11 @@ const Invoices = () => {
                       </div>
                       <div className="end-content">
                         <p className="invoice-total">
-                          £{invoice.invoiceTotal.toFixed(2)}
+                          £{" "}
+                          {invoice.invoiceTotal.toLocaleString("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
                         </p>
                         <Badge
                           invoiceStatus={invoice.invoiceStatus}
