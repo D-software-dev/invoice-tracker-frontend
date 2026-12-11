@@ -305,12 +305,26 @@ const InvoiceDetail = () => {
                     <div className="item" key={index}>
                       <p className="name">{item.name}</p>
                       <p className="quantity">{item.quantity}</p>
-                      <p className="price">£{item.price.toFixed(2)}</p>
+                      <p className="price">
+                        £{" "}
+                        {item.price.toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </p>
                       <p className="price-and-quantity">
-                        {item.quantity} x £{item.price.toFixed(2)}
+                        {item.quantity} x £{" "}
+                        {item.price.toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
                       </p>
                       <p className="total">
-                        £{(item.quantity * item.price).toFixed(2)}
+                        £{" "}
+                        {(item.quantity * item.price).toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
                       </p>
                     </div>
                   ))
@@ -323,10 +337,13 @@ const InvoiceDetail = () => {
                 <p
                   className={`total-amount ${existingInvoice === undefined ? "loading" : ""}`}
                 >
-                  £
+                  £{" "}
                   {existingInvoice === undefined
                     ? "0.00"
-                    : existingInvoice.invoiceTotal.toFixed(2)}
+                    : existingInvoice.invoiceTotal.toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
                 </p>
               </div>
             </div>

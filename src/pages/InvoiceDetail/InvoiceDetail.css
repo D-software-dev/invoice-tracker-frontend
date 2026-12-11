@@ -355,14 +355,15 @@
     grid-template-columns: repeat(2, auto);
     grid-template-rows: repeat(2, auto);
     justify-content: space-between;
+    gap: 1.5em;
     /* column-gap: 1em;
   row-gap: 2.5em;
   padding: 1.5em; */
   }
-
+  /* 
   .items-details .item {
     grid-row: 1/-1;
-  }
+  } */
 
   .items-details .name {
     grid-row: 1 / 2;
