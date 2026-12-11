@@ -81,3 +81,13 @@ body:has(.main-layout[data-theme="light"]) {
     transform: translateY(0);
   }
 }
+
+@keyframes scaleOut {
+  from {
+    transform: scale(0.5);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}

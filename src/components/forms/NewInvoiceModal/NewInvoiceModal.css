@@ -474,13 +474,13 @@ h4.item-total,
 }
 
 @media (prefers-reduced-motion: reduced) {
-  dialog form {
+  dialog.new-invoice-dialog form {
     animation: none;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  dialog form {
+  dialog.new-invoice-dialog form {
     animation: fadeInSlide 0.3s ease-in-out forwards;
   }
 }
