@@ -329,6 +329,7 @@ h4.item-total,
 
   ::backdrop {
     top: 70px;
+    left: 0;
     /* background-color: black; */
   }
 

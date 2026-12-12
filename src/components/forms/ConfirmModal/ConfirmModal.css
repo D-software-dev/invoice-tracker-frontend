@@ -72,11 +72,13 @@ dialog.modal-wrapper > form > p {
     height: calc(100vh - 70px);
     height: calc(100dvh - 70px); */
 
-    max-height: calc(100vh - 70px);
-    max-height: calc(100dvh - 70px - env(safe-area-inset-bottom));
+    /* max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px - env(safe-area-inset-bottom)); */
+    max-height: 100vh;
+    max-height: 100dvh;
     max-width: calc(100vw);
     left: 0;
-    top: 70px;
+    /* top: 70px; */
   }
 
   dialog.modal-wrapper > form {
